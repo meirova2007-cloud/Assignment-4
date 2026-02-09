@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐾 Pet Adoption System</h1>
+            <p>Find your perfect companion</p>
+        </header>
+        <div id="mainMenu" class="menu">
+            <button onclick="showSection('availablePets')">Available Pets</button>
+            <button onclick="showSection('addPet')">Add New Pet</button>
+            <button onclick="showSection('editPet')">Edit Pet</button>
+            <button onclick="showSection('registerAdopter')">Register as Adopter</button>
+        </div>
+        <section id="addPetSection" class="section hidden">
+            <h2>Add New Pet</h2>
+            <form id="addPetForm">
+                <input type="text" id="petName" placeholder="Pet Name" required>
+                <input type="text" id="petSpecies" placeholder="Species (e.g., Dog, Cat)" required>
+                <input type="number" id="petAge" placeholder="Age" min="0" required>
+                <input type="number" id="shelterId" placeholder="Shelter ID" min="1" required>
+                <textarea id="petDescription" placeholder="Description" rows="3"></textarea>
+                <button type="submit">Add Pet</button>
+            </form>
+            <button onclick="showMenu()" class="back-btn">Back to Menu</button>
+        </section>
+        <section id="availablePetsSection" class="section hidden">
+            <h2>Available Pets</h2>
+            <button id="refreshBtn">Refresh List</button>
+            <div id="petsList">
+                <!-- Pets will be loaded here -->
+            </div>
+            <button onclick="showMenu()" class="back-btn">Back to Menu</button>
+        </section>
+        <section id="addPetSection" class="section hidden">
+            <h2>Add New Pet</h2>
+            <form id="addPetForm">
+                <input type="text" id="petName" placeholder="Pet Name" required>
+                <input type="text" id="petSpecies" placeholder="Species (e.g., Dog, Cat)" required>
+                <input type="number" id="petAge" placeholder="Age" min="0" required>
+                <input type="number" id="shelterId" placeholder="Shelter ID" min="1" required>
+                <textarea id="petDescription" placeholder="Description" rows="3"></textarea>
+                <button type="submit">Add Pet</button>
+            </form>
+            <button onclick="showMenu()" class="back-btn">Back to Menu</button>
+        </section>
+        <section id="editPetSection" class="section hidden">
+            <h2>Edit Pet</h2>
+            <div id="editPetSelection">
+                <p>Select a pet to edit:</p>
+                <div id="editPetsList">
+                </div>
+            </div>
+            <button onclick="showMenu()" class="back-btn">Back to Menu</button>
+        </section>
+        <section id="registerAdopterSection" class="section hidden">
+            <h2>Register as Adopter</h2>
+            <form id="adopterForm">
+                <input type="text" id="adopterName" placeholder="Full Name" required>
+                <input type="tel" id="adopterPhone" placeholder="Phone Number" required>
+                <button type="submit">Register</button>
+            </form>
+            <button onclick="showMenu()" class="back-btn">Back to Menu</button>
+        </section>
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Pet</h2>
+                <form id="editPetForm">
+                    <input type="hidden" id="editPetId">
+                    <label>Age</label>
+                    <input type="number" id="editPetAge" min="0" required>
+                    <label>Description</label>
+                    <textarea id="editPetDescription" rows="3" required></textarea>
+                    <button type="submit">Update Pet</button>
+                </form>
+            </div>
+        </div>
+        <div id="messageBox" class="message"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
